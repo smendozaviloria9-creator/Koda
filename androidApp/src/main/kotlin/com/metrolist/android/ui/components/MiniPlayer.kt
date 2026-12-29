@@ -208,8 +208,8 @@ fun MiniPlayer(
     val miniPlayerActive = bottomSheetState?.isCollapsed != false && lifecycleState == Lifecycle.State.RESUMED
     val isExpressiveMiniPlayer = Settings.shared.miniPlayerType == MiniPlayerType.EXPRESSIVE && !useDesktopLayout
     val isModern = Settings.shared.miniPlayerType == MiniPlayerType.MODERN && !useDesktopLayout
-    val expressiveProgressEnabled = isExpressiveMiniPlayer && Settings.shared.showExpressiveMiniPlayerProgress
-    val progressActive = miniPlayerActive && (!isExpressiveMiniPlayer || expressiveProgressEnabled) && !useDesktopLayout && !isLive
+    val expressiveProgressEnabled = isExpressiveMiniPlayer
+    val progressActive = miniPlayerActive && !useDesktopLayout && !isLive
     var progressWidthPx by remember { mutableIntStateOf(0) }
     val progressLengthPx =
         if (isModern || expressiveProgressEnabled) {
@@ -374,23 +374,13 @@ fun MiniPlayer(
                 ),
     ) {
         if (isExpressiveMiniPlayer) {
-            val database: MusicDatabase = koinInject()
-            val artist = song.artists.firstOrNull { !it.id.isNullOrBlank() }
-            val artistId = artist?.id
-            val isArtistSubscribed =
-                if (miniPlayerActive && Settings.shared.showExpressiveMiniPlayerSubscribeButton) {
-                    rememberArtistSubscription(database, artistId)
-                } else {
-                    false
-                }
-            val subscribedMessage = stringResource(Res.string.subscribed_to_artist, artist?.displayName.orEmpty())
-            val subscriptionError = stringResource(Res.string.error_occurred)
-            val addToPlaylist = LocalPlaylistAdder.current
-            ExpressiveMiniPlayer(
+            KodaWaveformMiniPlayer(
                 song = song,
                 isPlaying = isPlaying,
                 isLoading = isPlaybackLoading && miniPlayerActive,
-                active = miniPlayerActive,
+                canSkipNext = canSkipNext && !isListenTogetherGuest,
+                progress = { progress.value },
+                progressAvailable = !isLive && duration > 0L,
                 onTogglePlay = {
                     hapticManager.perform(HapticEvent.PRESS)
                     if (isListenTogetherGuest) {
@@ -403,64 +393,15 @@ fun MiniPlayer(
                     hapticManager.perform(HapticEvent.PRESS)
                     playerConnection.skipToNext()
                 },
-                onSkipPrevious = { playerConnection.skipToPrevious() },
                 onExpand = {
                     hapticManager.perform(HapticEvent.PRESS)
                     onExpand()
                 },
-                canSkipNext = canSkipNext && !isListenTogetherGuest,
-                canSkipPrevious = canSkipPrevious && !isListenTogetherGuest,
-                playbackEnabled = true,
-                swipeThresholdPx = swipeThreshold,
-                isVisible = true,
                 modifier =
                     Modifier
                         .then(if (cardFocusRequester != null) Modifier.focusRequester(cardFocusRequester) else Modifier)
                         .tvFocusHighlight(scale = 1f)
                         .graphicsLayer { translationX = dragOffset.value.x },
-                onDpadExpand = {
-                    hapticManager.perform(HapticEvent.PRESS)
-                    onDpadExpand()
-                },
-                playbackActionLabel =
-                    if (isListenTogetherGuest) {
-                        stringResource(
-                            if (isMuted) Res.string.unmute else Res.string.mute,
-                        )
-                    } else {
-                        null
-                    },
-                playbackActionIcon =
-                    if (isListenTogetherGuest) {
-                        if (isMuted) MetrolistIcons.AutoMirrored.Filled.VolumeUp else MetrolistIcons.AutoMirrored.Filled.VolumeOff
-                    } else {
-                        null
-                    },
-                swipeEnabled = false,
-                progress = { progress.value },
-                progressAvailable = !isLive && duration > 0L,
-                isLiked = SongLikeState.isLiked(song.id),
-                isArtistSubscribed = isArtistSubscribed,
-                onLike = { SongLikeState.toggleLike(song) },
-                onSubscribeToggle =
-                    if (artistId != null) {
-                        {
-                            toggleArtistSubscription(
-                                coroutineScope,
-                                database,
-                                GlobalYouTubeRepository.instance,
-                                artistId,
-                                artist.displayName,
-                                onSubscriptionChanged = { subscribed ->
-                                    if (subscribed) Toast.makeText(context, subscribedMessage, Toast.LENGTH_SHORT).show()
-                                },
-                                onError = { Toast.makeText(context, subscriptionError, Toast.LENGTH_SHORT).show() },
-                            )
-                        }
-                    } else {
-                        null
-                    },
-                onAddToPlaylist = { addToPlaylist(listOf(song)) },
             )
             return
         }

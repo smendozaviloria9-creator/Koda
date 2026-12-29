@@ -407,6 +407,11 @@ internal fun sliderStyleChoices(): List<SettingsChoice> =
             stringResource(Res.string.squiggly),
             preview = { SliderStylePreview(SliderStyle.SQUIGGLY) },
         ),
+        SettingsChoice(
+            SliderStyle.WAVEFORM.name,
+            "Koda Waveform",
+            preview = { SliderStylePreview(SliderStyle.WAVEFORM) },
+        ),
     )
 
 @Composable

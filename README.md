@@ -49,4 +49,4 @@
 ## Aviso y Licencia
 
 > [!NOTE]
-> **Koda** es un proyecto adaptado a partir de [Metrolist](https://github.com/MetrolistGroup/Metrolist) bajo licencia **GPL-3.0** ([LICENSE](LICENSE)), desarrollado y personalizado por Sebastián como proyecto de portafolio.
+> **Koda** es un proyecto adaptado a partir de [Metrolist](https://github.com/MetrolistGroup/Metrolist) bajo licencia **GPL-3.0** ([LICENSE](LICENSE)), desarrollado y personalizado por Sebastián como proyecto.

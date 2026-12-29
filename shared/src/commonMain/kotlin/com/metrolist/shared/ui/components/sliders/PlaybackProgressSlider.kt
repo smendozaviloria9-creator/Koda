@@ -213,6 +213,49 @@ fun PlaybackProgressSlider(
                     }
                 }
 
+                SliderStyle.WAVEFORM -> {
+                    Canvas(Modifier.fillMaxWidth().height(34.dp)) {
+                        val barCount = 42
+                        val step = size.width / barCount
+                        val barWidth = (step * 0.48f).coerceAtLeast(2.dp.toPx())
+                        val maxHalfHeight = (size.height * 0.44f).coerceAtLeast(4.dp.toPx())
+                        val fraction = state.value.coerceIn(0f, 1f)
+                        val buffered = (bufferedFraction.takeIf { it.isFinite() } ?: fraction).coerceIn(fraction, 1f)
+                        scale(scaleX = if (layoutDirection == LayoutDirection.Rtl) -1f else 1f, scaleY = 1f) {
+                            for (i in 0 until barCount) {
+                                val t = (i + 0.5f) / barCount
+                                // Deterministic musical wave envelope (no per-frame allocations)
+                                val envelope =
+                                    0.32f +
+                                        0.38f * kotlin.math.abs(kotlin.math.sin(i * 0.65f)) +
+                                        0.30f * kotlin.math.abs(kotlin.math.cos(i * 1.15f))
+                                val halfH = maxHalfHeight * envelope.coerceIn(0.22f, 1f)
+                                val x = i * step + step * 0.5f
+                                val barColor =
+                                    when {
+                                        t <= fraction -> activeColor
+                                        t <= buffered -> activeColor.copy(alpha = 0.35f)
+                                        else -> inactiveColor
+                                    }
+                                drawLine(
+                                    color = barColor,
+                                    start = Offset(x, center.y - halfH),
+                                    end = Offset(x, center.y + halfH),
+                                    strokeWidth = barWidth,
+                                    cap = StrokeCap.Round,
+                                )
+                            }
+                            if (showThumb) {
+                                drawCircle(
+                                    color = if (enabled) colors.thumbColor else colors.disabledThumbColor,
+                                    radius = 4.5.dp.toPx(),
+                                    center = Offset(size.width * fraction, center.y),
+                                )
+                            }
+                        }
+                    }
+                }
+
                 else -> {
                     Canvas(Modifier.fillMaxWidth().height(trackThickness)) {
                         val playedX = size.width * state.value

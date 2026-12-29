@@ -73,6 +73,7 @@ import com.metrolist.android.playback.LocalPlayerConnection
 import com.metrolist.android.ui.component.AdaptiveModalBottomSheet
 import com.metrolist.android.ui.component.tabContentTopPadding
 import com.metrolist.android.ui.components.ErrorBox
+import com.metrolist.android.ui.components.KodaHomeStudioHeader
 import com.metrolist.android.ui.components.handleItemClick
 import com.metrolist.android.ui.utils.playSong
 import com.metrolist.android.viewmodels.HomeViewModel
@@ -330,6 +331,49 @@ fun HomeScreen(
                     }
 
                     else -> {
+                        if (!isTv) {
+                            item(key = "koda_studio_hero") {
+                                val activeSong = currentSong.value
+                                val featuredSong =
+                                    remember(uiState, isOffline, cachedSongIds) {
+                                        uiState.loadedHomeSongs().firstOrNull(isHomeItemEnabled)
+                                    }
+                                val artistText =
+                                    remember(activeSong, featuredSong) {
+                                        val artists = activeSong?.artists ?: featuredSong?.artists.orEmpty()
+                                        artists.joinToString(", ") { it.name }
+                                    }
+                                KodaHomeStudioHeader(
+                                    eyebrow = if (activeSong != null) "REPRODUCIENDO" else "MIX DIARIO",
+                                    title = activeSong?.title ?: featuredSong?.title ?: "Tu música sin límites",
+                                    subtitle =
+                                        artistText.ifBlank {
+                                            if (activeSong != null) "Koda Studio" else "Toca para reproducir en aleatorio"
+                                        },
+                                    artworkUrl = activeSong?.thumbnail ?: featuredSong?.thumbnail,
+                                    isPlaying = activeSong != null && isPlaying.value,
+                                    buttonLabel = if (activeSong != null && isPlaying.value) "Pausar" else "Reproducir",
+                                    onPrimaryAction = {
+                                        if (activeSong != null) {
+                                            playerConnection?.togglePlayPause()
+                                        } else if (featuredSong != null) {
+                                            playSong(featuredSong, playerConnection, scope)
+                                        } else {
+                                            shuffleHomeContent()
+                                        }
+                                    },
+                                    onCardClick = {
+                                        if (activeSong != null) {
+                                            playerConnection?.togglePlayPause()
+                                        } else if (featuredSong != null) {
+                                            playSong(featuredSong, playerConnection, scope)
+                                        } else {
+                                            shuffleHomeContent()
+                                        }
+                                    },
+                                )
+                            }
+                        }
                         item {
                             ChipShelf(
                                 options = uiState.chips,

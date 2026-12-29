@@ -48,6 +48,7 @@ enum class SliderStyle {
     SQUIGGLY,
     LINEAR,
     LINEAR_WAVY,
+    WAVEFORM,
 }
 
 enum class PlayerThumbnailStyle {

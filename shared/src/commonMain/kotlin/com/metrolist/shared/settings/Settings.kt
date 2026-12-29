@@ -305,7 +305,7 @@ class Settings(
     var hasNewUploads by preference(HasNewUploadsKey, false)
 
     var materialYouEnabled by preference(false)
-    var uiEnhancements by preference(true)
+    var uiEnhancements by preference(false)
     var dynamicTheme by preference(true)
     var themeMode by preference(ThemeMode.PURE_BLACK)
     var autoPureBlack by preference(AutoPureBlackKey, false)
@@ -319,7 +319,7 @@ class Settings(
     var iosCustomFontFile by preference(IosCustomFontFileKey, "")
     var iosCustomFontName by preference(IosCustomFontNameKey, "")
     var iosCustomFontRevision by preference(IosCustomFontRevisionKey, 0L)
-    var animatedGradient by preference(true)
+    var animatedGradient by preference(false)
     var appIcon by preference(AppIconKey, "ORIGINAL")
     var enableHapticFeedback by preference(EnableHapticFeedbackKey, true)
 
@@ -351,7 +351,7 @@ class Settings(
     val isPlayerCastButtonVisible: Boolean
         get() = castEnabled && showPlayerCastButton
     var playerBackgroundStyle by preference(PlayerBackgroundStyle.SOLID)
-    var sliderStyle by preference(SliderStyle.DEFAULT)
+    var sliderStyle by preference(SliderStyle.WAVEFORM)
     var sliderTrackThicknessDp by preference(SliderTrackThicknessDpKey, 5f)
     var playbackSpeed by preference(PlaybackSpeedKey, 1f)
     var playbackPitch by preference(PlaybackPitchKey, 1f)

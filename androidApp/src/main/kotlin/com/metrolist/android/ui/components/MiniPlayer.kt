@@ -374,8 +374,14 @@ fun MiniPlayer(
                 ),
     ) {
         if (isExpressiveMiniPlayer) {
+            val artistText =
+                remember(song.artists) {
+                    song.artists.joinToString(", ") { it.displayName }.ifBlank { "Koda" }
+                }
             KodaWaveformMiniPlayer(
-                song = song,
+                title = song.title,
+                artistText = artistText,
+                artworkUrl = song.previewThumbnailUrl,
                 isPlaying = isPlaying,
                 isLoading = isPlaybackLoading && miniPlayerActive,
                 canSkipNext = canSkipNext && !isListenTogetherGuest,

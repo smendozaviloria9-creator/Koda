@@ -35,7 +35,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.logo
-import com.metrolist.shared.model.Song
 import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import org.jetbrains.compose.resources.painterResource
@@ -54,7 +53,9 @@ private val KodaMiniMutedText = Color(0xFF9CA3AF)
  */
 @Composable
 fun KodaWaveformMiniPlayer(
-    song: Song,
+    title: String,
+    artistText: String,
+    artworkUrl: String?,
     isPlaying: Boolean,
     isLoading: Boolean,
     canSkipNext: Boolean,
@@ -65,11 +66,6 @@ fun KodaWaveformMiniPlayer(
     onExpand: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val artistText =
-        remember(song.artists) {
-            song.artists.joinToString(", ") { it.displayName }.ifBlank { "Koda" }
-        }
-
     Surface(
         modifier = modifier
             .fillMaxWidth()
@@ -88,8 +84,8 @@ fun KodaWaveformMiniPlayer(
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             AsyncImage(
-                url = song.previewThumbnailUrl,
-                contentDescription = song.title,
+                url = artworkUrl,
+                contentDescription = title,
                 modifier = Modifier.size(48.dp),
                 shape = RoundedCornerShape(10.dp),
                 error = painterResource(Res.drawable.logo),
@@ -100,7 +96,7 @@ fun KodaWaveformMiniPlayer(
                 verticalArrangement = Arrangement.Center,
             ) {
                 Text(
-                    text = song.title,
+                    text = title,
                     style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                     color = Color.White,
                     maxLines = 1,

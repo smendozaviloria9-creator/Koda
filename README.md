@@ -4,11 +4,21 @@
   <p><strong>Cliente moderno de YouTube Music para Android — 100% libre de anuncios, con tema AMOLED y acentos en amarillo ámbar (<code>#F59E0B</code>).</strong></p>
 
   <p>
+    <a href="https://smendozaviloria9-creator.github.io/Koda/Koda-release.apk">
+      <img src="https://img.shields.io/badge/Descargar%20APK-v14.1.0-F59E0B?style=for-the-badge&logo=android&logoColor=black&labelColor=000000" alt="Descargar APK v14.1.0" />
+    </a>
     <img src="https://img.shields.io/badge/Platform-Android%207.0%2B-F59E0B?style=for-the-badge&logo=android&logoColor=black&labelColor=000000" alt="Android 7.0+" />
     <img src="https://img.shields.io/badge/Package-com.sebastian.koda-F59E0B?style=for-the-badge&labelColor=000000" alt="com.sebastian.koda" />
     <img src="https://img.shields.io/badge/License-GPL--3.0-F59E0B?style=for-the-badge&labelColor=000000" alt="GPL-3.0" />
   </p>
 </div>
+
+---
+
+## Descarga
+
+- **Página oficial de descargas**: [smendozaviloria9-creator.github.io/Koda](https://smendozaviloria9-creator.github.io/Koda/)
+- **Descarga directa del APK (`v14.1.0`)**: [Koda-release.apk](https://smendozaviloria9-creator.github.io/Koda/Koda-release.apk)
 
 ---
 
